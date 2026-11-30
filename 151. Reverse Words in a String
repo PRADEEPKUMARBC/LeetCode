@@ -1,0 +1,23 @@
+class Solution:
+    def reverseWords(self, s: str) -> str:
+        res = []
+        i = len(s) - 1
+
+        while i >= 0:
+            while i >= 0 and s[i] == " ":
+                i -= 1
+
+            if i < 0:
+                break
+
+            # step 2 : store the ending index
+            end = i
+
+            # step 3: move backward until a space is found
+            while i >= 0 and s[i] != " ":
+                i -= 1
+
+            # step 4 : extract the word
+            res.append(s[i + 1:end + 1])    
+        # step 5 : join the words in single space
+        return " ".join(res)
