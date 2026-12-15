@@ -1,0 +1,14 @@
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        
+        count = {}
+        # nums = [3, 2, 3] 
+        for sanke in nums:
+            if sanke in count:
+                count[sanke] = count[sanke] + 1
+            else:
+                count[sanke] = 1
+        
+        for sanke in count:
+            if count[sanke] > len(nums) // 2:
+                return sanke
